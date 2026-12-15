@@ -17,8 +17,16 @@ export const duration = {
   ui: 1.2, // menus, panels, tabs, header show/hide
   major: 4, // scroll entrances, image reveals, text transitions
   prominent: 5, // hero type, section-defining moments
-  cinematic: 6, // hero photographs
+  cinematic: 6, // photographs blurring into focus further down the page
+  hero: 2.6, // first-screen entrance after the intro: the whole hero settles within about 3 s
 };
+
+// Blur reveals are the costliest thing the GPU does here, so phones and reduced-motion visitors skip the blur
+// (photos fade and rise only: the phone lite path). Read once at load.
+const noBlur =
+  typeof window !== 'undefined' && window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches;
+// blurPx(20) → 'blur(20px)' where blur is allowed, else 'blur(0px)' (nothing to animate).
+export const blurPx = (px) => (noBlur ? 'blur(0px)' : `blur(${px}px)`);
 
 // Fade up into place: the default entrance for blocks of text.
 export const fadeUp = {
@@ -51,7 +59,7 @@ export const floatUp = {
 
 // A photograph blurring into focus. The filter is removed afterwards so it costs nothing at rest.
 export const blurIn = {
-  hidden: { filter: 'blur(20px)' },
+  hidden: { filter: blurPx(20) },
   visible: { filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 4.5, ease } },
 };
 

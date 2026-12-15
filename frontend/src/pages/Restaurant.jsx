@@ -226,7 +226,7 @@ export default function Restaurant() {
 
       {/* The menus */}
       <section id="menu" ref={menuRef} className="bg-ivory pb-section" aria-label="Menus">
-        <div className="sticky z-20 border-y border-line-light bg-ivory/95 backdrop-blur-md transition-[top] duration-700 ease-site" style={{ top: 'var(--header-h, 0px)' }}>
+        <div className="sticky z-20 border-y border-line-light bg-ivory/95 backdrop-blur-md transition-[top] duration-700 motion-reduce:transition-none ease-site" style={{ top: 'var(--header-h, 0px)' }}>
           <div className="shell flex items-center justify-between gap-4">
             <div role="tablist" aria-label="Choose a menu" className="flex w-full md:w-auto md:gap-10" onKeyDown={onKey}>
               {tabs.map((t) => (

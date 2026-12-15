@@ -5,7 +5,7 @@ import SplitHeading from '../ui/SplitHeading';
 import Photo from '../media/Photo';
 import Figure from '../media/Figure';
 import Reveal from '../Reveal';
-import { ease } from '../../utils/motion';
+import { ease, blurPx } from '../../utils/motion';
 
 // II. The Experience. Five numbered lines on charcoal, like a list of works in a catalogue.
 // On desktop, hovering or focusing a line changes the large photograph beside it (a mask wipes the new one in).
@@ -97,7 +97,7 @@ export default function Experience() {
                   <motion.div
                     key={pillars[active].photo}
                     className="absolute inset-0"
-                    initial={{ opacity: 0, filter: 'blur(20px)' }}
+                    initial={{ opacity: 0, filter: blurPx(20) }}
                     animate={{ opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 4, ease } }}
                     exit={{ opacity: 1, transition: { duration: 4, ease } }}
                   >

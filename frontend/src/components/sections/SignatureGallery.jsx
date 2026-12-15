@@ -61,9 +61,9 @@ export default function SignatureGallery() {
                       <span className="absolute inset-0 bg-charcoal/0 transition-colors duration-700 ease-site group-hover:bg-charcoal/15" aria-hidden="true" />
                     </button>
                   </div>
-                  <figcaption className="mt-3 flex items-baseline justify-between gap-3 text-[0.75rem] text-stone">
+                  <figcaption className="mt-3 flex flex-col items-center gap-1 text-center text-[0.75rem] text-stone md:flex-row md:items-baseline md:justify-between md:gap-3 md:text-left">
                     <span className="label text-bronze-ink">No. {String(i + 4).padStart(2, '0')}</span>
-                    <motion.span className="truncate statement text-[1rem]" variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 4, ease, delay: 0.6 } } }}>
+                    <motion.span className="max-w-full truncate statement text-[1rem]" variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 4, ease, delay: 0.6 } } }}>
                       {w.title}
                     </motion.span>
                   </figcaption>

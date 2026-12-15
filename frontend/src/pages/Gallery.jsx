@@ -12,7 +12,7 @@ import Lightbox from '../components/media/Lightbox';
 import Reveal from '../components/Reveal';
 import { galleryCategories, galleryPhotos, photo } from '../content/photos';
 import { site } from '../content/site';
-import { ease } from '../utils/motion';
+import { ease, blurPx } from '../utils/motion';
 
 const instagram = site.social.find((s) => s.id === 'instagram');
 const instagramPicks = ['plate-colour', 'bread-stones', 'smoke', 'wine-table', 'plate-moon', 'exterior'];
@@ -39,10 +39,11 @@ export default function Gallery() {
         intro="Plates, the dining room, the people in the kitchen and the occasions we have hosted. Select any photograph to see it full screen."
       />
 
-      <section className="section bg-ivory" aria-label="Photographs">
+      {/* Phones: the filter bar sits straight under the hero, so on the first screen it clears the sound button. */}
+      <section className="bg-ivory pb-section md:pt-section" aria-label="Photographs">
         <div className="shell">
           {/* Filters */}
-          <div className="sticky z-20 -mx-gutter mb-band border-b border-line-light bg-ivory/95 px-gutter backdrop-blur-md transition-[top] duration-700 ease-site" style={{ top: 'var(--header-h, 0px)' }}>
+          <div className="sticky z-20 -mx-gutter mb-band border-b border-line-light bg-ivory/95 px-gutter backdrop-blur-md transition-[top] duration-700 motion-reduce:transition-none ease-site" style={{ top: 'var(--header-h, 0px)' }}>
             <div role="group" aria-label="Filter photographs" className="no-scrollbar flex gap-2 overflow-x-auto py-4 md:gap-8">
               {filters.map((f) => (
                 <button
@@ -50,11 +51,10 @@ export default function Gallery() {
                   type="button"
                   onClick={() => setFilter(f.id)}
                   aria-pressed={filter === f.id}
-                  aria-label={`${f.label}, ${count(f.id)} photographs`}
                   className={`label relative flex min-h-11 shrink-0 items-center gap-2 px-3 transition-colors duration-300 md:px-0 ${filter === f.id ? 'text-charcoal' : 'text-stone hover:text-charcoal'}`}
                 >
                   {f.label}
-                  <span className="font-display text-[0.875rem] font-normal tracking-normal text-bronze-ink">{count(f.id)}</span>
+                  <span className="font-display text-[0.875rem] font-normal tracking-normal text-bronze-ink">{count(f.id)}<span className="sr-only"> photographs</span></span>
                   {filter === f.id && <motion.span layoutId="gallery-filter" className="absolute inset-x-3 bottom-0 h-px bg-charcoal md:inset-x-0" transition={{ duration: 1.2, ease }} />}
                 </button>
               ))}
@@ -69,7 +69,7 @@ export default function Gallery() {
                   key={p.id}
                   layout
                   className="mb-3 break-inside-avoid md:mb-6"
-                  initial={{ opacity: 0, y: 60, filter: 'blur(20px)' }}
+                  initial={{ opacity: 0, y: 60, filter: blurPx(20) }}
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 4, ease, delay: (i % 4) * 0.08 } }}
                   viewport={{ once: true, amount: 0.15 }}
                   exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.25, ease } }}

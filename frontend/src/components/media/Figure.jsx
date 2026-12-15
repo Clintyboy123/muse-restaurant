@@ -42,7 +42,7 @@ export default function Figure({ id, ratio, sizes, className = '', matClassName 
           </motion.div>
         </div>
         {(label || caption) && (
-          <figcaption className={`mt-4 flex items-baseline gap-3 text-small ${tone === 'dark' ? 'text-mist' : 'text-stone'} justify-center md:justify-start`}>
+          <figcaption className={`mt-4 flex flex-col items-center gap-1 text-center text-small md:flex-row md:items-baseline md:gap-3 md:text-left ${tone === 'dark' ? 'text-mist' : 'text-stone'}`}>
             {label && <span className={`label ${tone === 'dark' ? 'text-bronze-light' : 'text-bronze-ink'}`}>{label}</span>}
             {caption && <span className="font-display text-[1.0625rem] italic">{caption}</span>}
           </figcaption>

@@ -5,7 +5,7 @@ import Button from '../ui/Button';
 import SplitHeading from '../ui/SplitHeading';
 import Reveal from '../Reveal';
 import { RESERVE_PATH, site } from '../../content/site';
-import { ease } from '../../utils/motion';
+import { ease, blurPx } from '../../utils/motion';
 
 // Closing scene: the Muse sign lit up on Main Road at night, and the invitation.
 export default function FinalCta({ title = 'Let us inspire your next dining experience.', image = 'exterior' }) {
@@ -21,7 +21,7 @@ export default function FinalCta({ title = 'Let us inspire your next dining expe
       <motion.div
         className="grain absolute inset-[-12%_0] -z-10"
         style={reduce ? undefined : { y }}
-        initial={{ opacity: 0, filter: 'blur(24px)' }}
+        initial={{ opacity: 0, filter: blurPx(24) }}
         whileInView={{ opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 5, ease } }}
         viewport={{ once: true, amount: 0.2 }}
       >

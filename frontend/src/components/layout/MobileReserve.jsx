@@ -5,12 +5,15 @@ import { RESERVE_PATH } from '../../content/site';
 import { ease } from '../../utils/motion';
 
 // Phones only: once past the first screen, a "Reserve" button sits between the sound and back-to-top controls,
-// so booking is always one tap away. Hidden on the contact page, where the form already is.
+// so booking is always one tap away (except over the footer). Hidden on the contact page, where the form already is.
 export default function MobileReserve() {
   const { pathname } = useLocation();
   const { scrollY } = useScroll();
   const [show, setShow] = useState(false);
-  useMotionValueEvent(scrollY, 'change', (y) => setShow(y > window.innerHeight * 0.8));
+  // Shown after the first screen; stepped aside at the very bottom so it never covers the footer's links.
+  useMotionValueEvent(scrollY, 'change', (y) =>
+    setShow(y > window.innerHeight * 0.8 && y + window.innerHeight < document.documentElement.scrollHeight - 220),
+  );
 
   return (
     <AnimatePresence>

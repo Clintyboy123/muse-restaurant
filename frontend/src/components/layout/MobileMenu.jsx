@@ -7,7 +7,7 @@ import Photo from '../media/Photo';
 import useFocusTrap from '../../hooks/useFocusTrap';
 import useScrollLock from '../../hooks/useScrollLock';
 import { nav, RESERVE_PATH, site } from '../../content/site';
-import { curtain, ease } from '../../utils/motion';
+import { curtain, ease, blurPx } from '../../utils/motion';
 
 // Full-screen navigation for phones, tablets and small laptops.
 // A charcoal curtain drops, the numbered links rise one by one, and the dining room appears alongside on larger screens.
@@ -89,7 +89,7 @@ export default function MobileMenu({ open, onClose }) {
 
             <motion.div
               className="frame relative hidden md:col-span-5 md:block"
-              initial={{ opacity: 0, y: 40, filter: 'blur(20px)' }}
+              initial={{ opacity: 0, y: 40, filter: blurPx(20) }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 4, ease, delay: 0.35 } }}
               exit={{ opacity: 0, transition: { duration: 0.3, ease } }}
             >

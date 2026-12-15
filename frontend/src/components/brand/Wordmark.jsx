@@ -8,7 +8,7 @@ import { curtain, ease } from '../../utils/motion';
 //   <Wordmark animate play={ready} />             bars draw out from the centre, then the letters rise
 const LETTERS = ['M', 'U', 'S', 'E'];
 
-export default function Wordmark({ className = '', title = 'Muse', animate = false, play = true, delay = 0 }) {
+export default function Wordmark({ className = '', title = 'Muse', animate = false, play = true, delay = 0, duration = 4 }) {
   if (!animate) {
     return (
       <svg viewBox={wordmark.viewBox} className={className} role="img" aria-label={title} fill="currentColor">
@@ -25,11 +25,11 @@ export default function Wordmark({ className = '', title = 'Muse', animate = fal
   const state = play ? 'visible' : 'hidden';
   const bar = {
     hidden: { scaleX: 0 },
-    visible: (i) => ({ scaleX: 1, transition: { duration: 4, ease: curtain, delay: delay + i * 0.08 } }),
+    visible: (i) => ({ scaleX: 1, transition: { duration, ease: curtain, delay: delay + i * 0.08 } }),
   };
   const letter = {
     hidden: { y: 70, opacity: 0 },
-    visible: (i) => ({ y: 0, opacity: 1, transition: { duration: 4, ease, delay: delay + 0.45 + i * 0.09 } }),
+    visible: (i) => ({ y: 0, opacity: 1, transition: { duration, ease, delay: delay + Math.min(0.45, duration * 0.12) + i * 0.09 } }),
   };
 
   return (

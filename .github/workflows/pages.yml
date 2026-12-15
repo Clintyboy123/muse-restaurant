@@ -66,6 +66,9 @@ jobs:
           cd frontend/dist
           sed -i 's#<head>#<head><meta name="robots" content="noindex, nofollow" />#' index.html
           cp index.html 404.html
+          # Each route also gets its own copy, so /muse-restaurant/gallery answers 200 instead of a 404 + fallback
+          # (a 404 logs a console error and some link previews refuse it). Keep in step with the routes in src/App.jsx.
+          for route in the-restaurant our-story events-and-catering gallery contact; do cp index.html "$route.html"; done
           rm -f robots.txt sitemap.xml
 
       - uses: actions/upload-pages-artifact@v3

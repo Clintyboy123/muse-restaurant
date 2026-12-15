@@ -45,17 +45,17 @@ export default function Header() {
   return (
     <>
       <motion.header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ease-site ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-700 ease-site motion-reduce:transition-none ${
           solid && !open ? 'border-b border-line-dark bg-charcoal/90 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
         }`}
         initial={{ y: '-100%' }}
         animate={{ y: introDone && !hidden ? '0%' : '-100%' }}
         transition={{ duration: 1.2, ease, delay: introDone && !solid ? 0.6 : 0 }}
       >
-        <div className={`shell flex items-center justify-between gap-8 transition-[height] duration-500 ease-site ${solid ? 'h-[4.5rem]' : 'h-20 md:h-24'}`}>
+        <div className={`shell flex items-center justify-between gap-8 transition-[height] duration-700 ease-site motion-reduce:transition-none ${solid ? 'h-[4.5rem]' : 'h-20 md:h-24'}`}>
           <Link
             to="/"
-            className={`relative z-10 -my-2 py-2 text-ivory transition-opacity duration-500 ease-site ${showLogo ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={`relative z-10 -my-2 py-2 text-ivory transition-opacity duration-700 ease-site ${showLogo ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
             aria-label="Muse Restaurant, home"
             tabIndex={showLogo ? 0 : -1}
           >

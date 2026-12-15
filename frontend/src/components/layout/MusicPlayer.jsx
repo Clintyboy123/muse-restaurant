@@ -195,7 +195,8 @@ export default function MusicPlayer() {
       <audio
         ref={audioRef}
         src={track.src}
-        preload="auto"
+        // Nothing downloads while the intro plays, so the intro film and hero photos get the bandwidth first.
+        preload={introDone ? 'auto' : 'none'}
         onEnded={() => go(1)}
         onTimeUpdate={(e) => setProgress({ current: e.currentTarget.currentTime, duration: e.currentTarget.duration })}
         onLoadedMetadata={(e) => setProgress({ current: 0, duration: e.currentTarget.duration })}

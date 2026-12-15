@@ -11,7 +11,7 @@ import Reveal from '../components/Reveal';
 import EventEnquiryForm from '../components/forms/EventEnquiryForm';
 import { occasions } from '../content/events';
 import { site } from '../content/site';
-import { ease } from '../utils/motion';
+import { ease, blurPx } from '../utils/motion';
 
 const strip = ['high-tea', 'macarons-painted', 'tartlets', 'champagne', 'doughnut-tower', 'canape-croquette', 'panna-cotta', 'slices', 'wedding-cake-roses', 'canape-ribs', 'macarons', 'celebration-table'];
 
@@ -48,7 +48,7 @@ function Ribbon() {
         <motion.div
           key={id}
           className={`frame relative shrink-0 snap-start ${i % 3 === 1 ? 'aspect-[4/5] w-[62vw] sm:w-[34vw] lg:w-[22vw]' : 'aspect-[3/4] w-[56vw] sm:w-[28vw] lg:w-[18vw]'} ${i % 2 ? 'mt-12' : ''}`}
-          initial={{ opacity: 0, y: 60, filter: 'blur(20px)' }}
+          initial={{ opacity: 0, y: 60, filter: blurPx(20) }}
           whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 4, ease, delay: Math.min(i, 5) * 0.08 } }}
           viewport={{ once: true }}
         >

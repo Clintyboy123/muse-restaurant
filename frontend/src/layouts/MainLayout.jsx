@@ -10,6 +10,7 @@ import MobileReserve from '../components/layout/MobileReserve';
 import SocialRail from '../components/layout/SocialRail';
 import { IntroContext } from '../context/IntroContext';
 import { curtain, ease } from '../utils/motion';
+import useNoWidows from '../hooks/useNoWidows';
 
 // Scroll to an anchor (e.g. /contact#reserve) once the new page has arrived.
 function useHashScroll(pathname, hash) {
@@ -66,12 +67,13 @@ export default function MainLayout({ children }) {
   const revealPage = useCallback(() => setIntroDone(true), []);
   const [firstPage, setFirstPage] = useState(true);
   useHashScroll(location.pathname, location.hash);
+  useNoWidows(location.pathname);
 
   return (
     <IntroContext.Provider value={{ introDone }}>
       <Intro onReveal={revealPage} />
 
-      <a href="#main" className="label sr-only z-[110] bg-ivory px-4 py-3 text-charcoal focus:not-sr-only focus:fixed focus:top-4 focus:left-4">
+      <a href="#main" className="label sr-only z-[110] bg-ivory text-charcoal focus:not-sr-only focus:px-4 focus:py-3 focus:fixed focus:top-4 focus:left-4 focus:inline-flex focus:min-h-11 focus:items-center">
         Skip to content
       </a>
 
