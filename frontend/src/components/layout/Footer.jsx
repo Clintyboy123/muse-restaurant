@@ -37,7 +37,7 @@ export default function Footer() {
 
           <nav aria-label="Footer" className="lg:col-span-2">
             <h2 className={heading}>Explore</h2>
-            <ul className="flex flex-col gap-2 text-small">
+            <ul className="flex flex-col gap-2 text-small max-md:gap-0">
               {nav.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="link-line text-ivory/80 hover:text-ivory">
@@ -57,10 +57,10 @@ export default function Footer() {
                 </span>
               ))}
             </address>
-            <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="link-line mt-4 inline-flex items-center gap-1 text-small text-ivory">
+            <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="link-line mt-4 inline-flex items-center gap-1 text-small text-ivory max-md:mt-1">
               Get directions <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
-            <ul className="mt-6 flex flex-col gap-1 text-small text-ivory/80">
+            <ul className="mt-6 flex flex-col gap-1 text-small text-ivory/80 max-md:mt-1 max-md:gap-0">
               <li>
                 <a href={site.phone.href} className="link-line">
                   {site.phone.display}
@@ -89,13 +89,14 @@ export default function Footer() {
                 </div>
               ))}
             </dl>
-            <a href={site.social[0].href} target="_blank" rel="noopener noreferrer" className="link-line mt-6 inline-flex items-center gap-1 text-small text-ivory">
+            <a href={site.social[0].href} target="_blank" rel="noopener noreferrer" className="link-line mt-6 inline-flex items-center gap-1 text-small text-ivory max-md:mt-3">
               Follow {site.social[0].handle} <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-6 border-t border-line-dark py-8 text-[0.75rem] text-mist md:flex-row md:justify-between">
+        {/* Tablet and up: extra room at the very bottom so the sound and back-to-top buttons never sit over these links. */}
+        <div className="flex flex-col items-center gap-6 border-t border-line-dark py-8 text-[0.75rem] text-mist md:flex-row md:justify-between md:pb-24">
           <p>© {year} Muse Restaurant. All rights reserved.</p>
           <Emblem className="size-12 text-ivory/50" />
           <p>

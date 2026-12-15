@@ -6,9 +6,11 @@ import SplitHeading from '../ui/SplitHeading';
 import Reveal from '../Reveal';
 import { RESERVE_PATH, site } from '../../content/site';
 import { ease, blurPx } from '../../utils/motion';
+import { useIntro } from '../../context/IntroContext';
 
 // Closing scene: the Muse sign lit up on Main Road at night, and the invitation.
 export default function FinalCta({ title = 'Let us inspire your next dining experience.', image = 'exterior' }) {
+  const { introDone } = useIntro(); // scroll reveals wait for the intro to hand over
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
@@ -22,7 +24,7 @@ export default function FinalCta({ title = 'Let us inspire your next dining expe
         className="grain absolute inset-[-12%_0] -z-10"
         style={reduce ? undefined : { y }}
         initial={{ opacity: 0, filter: blurPx(24) }}
-        whileInView={{ opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 5, ease } }}
+        whileInView={introDone ? { opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 5, ease } } : undefined}
         viewport={{ once: true, amount: 0.2 }}
       >
         <Photo id={image} sizes="100vw" alt="" className="h-full w-full object-cover" />

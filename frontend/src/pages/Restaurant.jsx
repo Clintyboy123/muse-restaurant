@@ -49,7 +49,7 @@ function SeasonalMenu() {
           <a
             key={g.id}
             href={`#menu-${g.id}`}
-            className="label flex min-h-11 shrink-0 items-center rounded-btn border border-charcoal/20 px-4 text-charcoal transition-colors duration-300 hover:border-charcoal hover:bg-charcoal hover:text-ivory"
+            className="label flex min-h-11 shrink-0 items-center rounded-btn border border-charcoal/20 px-4 text-charcoal transition-colors duration-700 hover:border-charcoal hover:bg-charcoal hover:text-ivory"
           >
             {g.title}
           </a>
@@ -242,7 +242,7 @@ export default function Restaurant() {
                   aria-controls={`panel-${t.id}`}
                   tabIndex={tab === t.id ? 0 : -1}
                   onClick={() => choose(t.id)}
-                  className={`label relative flex-1 py-6 text-center transition-colors duration-300 md:flex-none ${tab === t.id ? 'text-charcoal' : 'text-stone hover:text-charcoal'}`}
+                  className={`label relative flex-1 py-6 text-center transition-colors duration-700 md:flex-none ${tab === t.id ? 'text-charcoal' : 'text-stone hover:text-charcoal'}`}
                 >
                   <span className="sm:hidden">{t.short}</span>
                   <span className="hidden sm:inline">{t.label}</span>
@@ -262,7 +262,8 @@ export default function Restaurant() {
           <div className="mb-band flex flex-col items-center text-center md:items-start md:text-left">
             <Eyebrow numeral="II">{tab === 'seasonal' ? `Seasonal menu · ${season}` : tab === 'drinks' ? 'Drinks menu · 2026' : 'Wine list · 2026'}</Eyebrow>
           </div>
-          <AnimatePresence mode="wait">
+          {/* Animates only when the visitor switches tabs, not on page load. */}
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={tab}
               id={`panel-${tab}`}
@@ -270,7 +271,7 @@ export default function Restaurant() {
               aria-labelledby={`tab-${tab}`}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0, transition: { duration: 1.2, ease } }}
-              exit={{ opacity: 0, transition: { duration: 0.25, ease } }}
+              exit={{ opacity: 0, transition: { duration: 0.6, ease } }}
             >
               {tab === 'seasonal' && <SeasonalMenu />}
               {tab === 'drinks' && <DrinksMenu />}
@@ -290,12 +291,12 @@ export default function Restaurant() {
           <ul className="grid grid-cols-1 gap-px bg-charcoal/15 sm:grid-cols-3 lg:col-span-8">
             {downloads.map((d) => (
               <li key={d.id} className="bg-sand">
-                <a href={d.href} download className="group flex h-full items-center justify-between gap-4 p-6 transition-colors duration-500 hover:bg-charcoal hover:text-ivory">
+                <a href={d.href} download className="group flex h-full flex-col items-center justify-center gap-4 p-6 text-center transition-colors duration-700 hover:bg-charcoal hover:text-ivory md:flex-row md:justify-between md:text-left">
                   <span>
                     <span className="block font-display text-h4">{d.label}</span>
                     <span className="mt-1 block text-[0.75rem] text-stone transition-colors group-hover:text-mist">{d.detail}</span>
                   </span>
-                  <Download className="size-5 shrink-0 text-bronze-ink transition-transform duration-500 group-hover:translate-y-0.5 group-hover:text-bronze-light" strokeWidth={1.25} aria-hidden="true" />
+                  <Download className="size-5 shrink-0 text-bronze-ink transition-transform duration-700 group-hover:translate-y-0.5 group-hover:text-bronze-light" strokeWidth={1.25} aria-hidden="true" />
                 </a>
               </li>
             ))}

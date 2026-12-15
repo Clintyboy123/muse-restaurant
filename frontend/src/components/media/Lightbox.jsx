@@ -35,7 +35,7 @@ export default function Lightbox({ images, index, onClose, onIndex }) {
   }, [open, onClose, go]);
 
   const image = open ? images[index] : null;
-  const control = 'flex size-12 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors duration-300 hover:border-ivory hover:bg-ivory hover:text-charcoal';
+  const control = 'flex size-12 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors duration-700 hover:border-ivory hover:bg-ivory hover:text-charcoal';
 
   return (
     <AnimatePresence>

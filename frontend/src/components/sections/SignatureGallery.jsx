@@ -9,6 +9,7 @@ import Reveal from '../Reveal';
 import Parallax from '../motion/Parallax';
 import { photo } from '../../content/photos';
 import { blurIn, ease, floatUp, withDelay } from '../../utils/motion';
+import { useIntro } from '../../context/IntroContext';
 
 // III. The Collection. Plates hung like a small exhibition on a warm sand wall:
 // an editorial grid of different proportions, each with a wall-label number. Click to view full screen.
@@ -22,6 +23,7 @@ const works = [
 ];
 
 export default function SignatureGallery() {
+  const { introDone } = useIntro(); // scroll reveals wait for the intro to hand over
   const [open, setOpen] = useState(null);
   const images = works.map((w) => photo(w.id));
 
@@ -48,7 +50,7 @@ export default function SignatureGallery() {
                 key={w.id}
                 className={`group relative flex flex-col ${[0, 1, 4, 5].includes(i) ? 'col-span-2' : 'col-span-1'} ${w.span}`}
                 initial="hidden"
-                whileInView="visible"
+                whileInView={introDone ? 'visible' : undefined}
                 viewport={{ once: true, amount: 0.15 }}
               >
                 {/* The card floats up into place; the photo blurs into focus. */}

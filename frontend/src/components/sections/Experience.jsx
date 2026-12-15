@@ -63,9 +63,9 @@ export default function Experience() {
                   aria-pressed={active === i}
                   className="group grid w-full grid-cols-1 gap-3 py-8 text-center md:grid-cols-[3.5rem_1fr] md:gap-6 md:text-left"
                 >
-                  <span className={`label pt-2 transition-colors duration-500 ${active === i ? 'text-bronze-light' : 'text-mist'}`}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`label pt-2 transition-colors duration-700 ${active === i ? 'text-bronze-light' : 'text-mist'}`}>{String(i + 1).padStart(2, '0')}</span>
                   <span className="flex flex-col items-center gap-3 md:items-start">
-                    <span className={`font-display text-h3 font-light transition-all duration-500 ease-site ${active === i ? 'text-ivory md:italic md:translate-x-2' : 'text-ivory/70 group-hover:text-ivory'}`}>
+                    <span data-site-check-ignore="row title shifting as its panel opens on hover/tap: UI feedback, 0.9 s" className={`font-display text-h3 font-light transition-[color,translate,font-style] duration-[900ms] ease-site ${active === i ? 'text-ivory md:italic md:translate-x-2' : 'text-ivory/70 group-hover:text-ivory'}`}>
                       {p.title}
                     </span>
                     <span className="max-w-[34ch] text-small text-mist lg:hidden">{p.text}</span>
@@ -73,6 +73,7 @@ export default function Experience() {
                       {active === i && (
                         <motion.span
                           className="hidden max-w-[40ch] overflow-hidden text-small text-mist lg:block lg:translate-x-2"
+                          data-site-check-ignore="UI panel opened by hover/tap: 1.2 s in, 0.6 s out (UI feedback range), not a scroll reveal"
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1, transition: { duration: 1.2, ease } }}
                           exit={{ height: 0, opacity: 0, transition: { duration: 0.6, ease } }}

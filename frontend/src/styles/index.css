@@ -22,6 +22,9 @@
     bronze-ink   on ivory / sand     bronze-light on charcoal / olive
     stone        muted text on ivory / sand      mist  muted text on charcoal / olive
 */
+/* Short phones (e.g. 375×667): tighter first-screen spacing so the hero's buttons clear the sound button. */
+@custom-variant short-phone (@media (max-width: 767px) and (max-height: 740px));
+
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
@@ -137,7 +140,7 @@
   & img {
     transition:
       scale 1.6s var(--ease-site),
-      opacity 1.2s var(--ease-site);
+      opacity 4s var(--ease-site); /* a photo fading in once loaded: image-reveal timing (4 s, front-loaded curve) */
   }
 
   /* Hover: one sweep of light along the frame (leaving resets it instantly), the card lifts a little
@@ -264,10 +267,20 @@
   .link-line[aria-current="page"] {
     background-size: 100% 1px;
   }
+  /* Phones: footer links get a full 44px tap height; the hairline stays under the text. */
+  @media (max-width: 767px) {
+    footer .link-line {
+      padding-block: 0.8rem;
+      background-position: 0 calc(100% - 0.8rem);
+    }
+    footer a.link-line:not(.inline-flex) {
+      display: inline-block;
+    }
+  }
 
   /* Form controls: underlined fields, editorial rather than boxed. */
   .field-control {
-    @apply block w-full rounded-none border-0 border-b bg-transparent px-0 pt-2 pb-3 font-sans text-body outline-none transition-colors duration-300 ease-site;
+    @apply block w-full rounded-none border-0 border-b bg-transparent px-0 pt-2 pb-3 font-sans text-body outline-none transition-colors duration-700 ease-site;
     -webkit-appearance: none;
     appearance: none;
     min-height: 2.75rem;
@@ -391,7 +404,7 @@
     @apply label inline-flex min-h-11 items-center gap-4;
   }
   .text-link .rule {
-    @apply block h-px w-8 bg-current transition-[width] duration-500 ease-site;
+    @apply block h-px w-8 bg-current transition-[width] duration-700 ease-site;
   }
   .text-link:hover .rule,
   .text-link:focus-visible .rule {

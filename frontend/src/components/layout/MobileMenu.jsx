@@ -53,7 +53,7 @@ export default function MobileMenu({ open, onClose }) {
                         end={item.to === '/'}
                         onClick={onClose}
                         className={({ isActive }) =>
-                          `group flex items-baseline gap-4 py-1.5 font-display text-[clamp(2.25rem,8vw,3.75rem)] leading-[1.1] font-light transition-colors duration-300 ${
+                          `group flex items-baseline gap-4 py-1.5 font-display text-[clamp(2.25rem,8vw,3.75rem)] leading-[1.1] font-light transition-colors duration-700 ${
                             isActive ? 'text-ivory' : 'text-ivory/60 hover:text-ivory'
                           }`
                         }

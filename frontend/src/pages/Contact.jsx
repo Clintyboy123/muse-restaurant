@@ -151,10 +151,11 @@ export default function Contact() {
                   type="button"
                   role="tab"
                   id={`form-tab-${f.id}`}
+                  data-wrap
                   aria-selected={form === f.id}
                   aria-controls={`form-panel-${f.id}`}
                   onClick={() => setForm(f.id)}
-                  className={`label relative flex-1 py-5 transition-colors duration-300 sm:flex-none sm:pr-10 sm:text-left ${form === f.id ? 'text-ivory' : 'text-mist hover:text-ivory'}`}
+                  className={`label relative min-w-0 flex-1 px-2 py-5 leading-snug text-balance whitespace-normal transition-colors duration-700 sm:flex-none sm:px-0 sm:pr-10 sm:text-left sm:whitespace-nowrap ${form === f.id ? 'text-ivory' : 'text-mist hover:text-ivory'}`}
                 >
                   {f.label}
                   {form === f.id && <motion.span layoutId="contact-tab" className="absolute inset-x-0 bottom-[-1px] h-px bg-ivory sm:right-10" transition={{ duration: 1.2, ease }} />}
@@ -163,7 +164,7 @@ export default function Contact() {
             </div>
 
             <div className="mt-10">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.div
                   key={form}
                   id={`form-panel-${form}`}
@@ -171,7 +172,7 @@ export default function Contact() {
                   aria-labelledby={`form-tab-${form}`}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0, transition: { duration: 1.2, ease } }}
-                  exit={{ opacity: 0, transition: { duration: 0.2, ease } }}
+                  exit={{ opacity: 0, transition: { duration: 0.6, ease } }}
                 >
                   {form === 'reserve' ? <ReservationForm tone="dark" /> : <EnquiryForm tone="dark" />}
                 </motion.div>

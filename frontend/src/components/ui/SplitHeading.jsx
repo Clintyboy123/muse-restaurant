@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { inViewOnce, lineUp, stagger } from '../../utils/motion';
+import { useIntro } from '../../context/IntroContext';
 
 // A heading whose words rise out of their own masks, one after another.
 // `parts`: a string, or an array of { text, em, break } where em renders as italic serif.
@@ -8,11 +9,12 @@ import { inViewOnce, lineUp, stagger } from '../../utils/motion';
 // The last two words travel together, so a heading never ends on a word alone (no widows).
 // `duration` overrides the rise time (heroes use the quicker first-screen timing).
 export default function SplitHeading({ as = 'h2', parts, className = '', delay = 0, play, gap = 0.06, duration }) {
+  const { introDone } = useIntro(); // scroll reveals wait for the intro to hand over
   const Tag = motion[as];
   const list = typeof parts === 'string' ? [{ text: parts }] : parts;
   const label = list.map((p) => p.text).join(' ');
   const isHeading = /^h[1-6]$/.test(as);
-  const trigger = play === undefined ? { whileInView: 'visible', viewport: inViewOnce } : { animate: play ? 'visible' : 'hidden' };
+  const trigger = play === undefined ? { whileInView: introDone ? 'visible' : undefined, viewport: inViewOnce } : { animate: play ? 'visible' : 'hidden' };
   const rise = duration ? { ...lineUp, visible: { ...lineUp.visible, transition: { ...lineUp.visible.transition, duration } } } : lineUp;
 
   const words = list.flatMap((part) => {

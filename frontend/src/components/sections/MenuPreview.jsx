@@ -25,9 +25,9 @@ export default function MenuPreview() {
               <Reveal.Item as="li" key={d.name} className="grid grid-cols-1 gap-2 py-6 text-center md:grid-cols-[7rem_1fr_auto] md:gap-6 md:text-left">
                 <span className="label pt-2 text-bronze-light">{d.course}</span>
                 <div>
-                  <h3 className="font-display text-h4 font-normal">
+                  <h3 className="font-display text-h4 font-normal max-md:flex max-md:flex-col-reverse max-md:items-center max-md:gap-2">
                     {d.name}
-                    <Diet code={d.diet} tone="dark" />
+                    <Diet code={d.diet} tone="dark" stack />
                   </h3>
                   {d.description && <p className="mx-auto mt-1 max-w-[44ch] text-small text-mist md:mx-0">{d.description}</p>}
                 </div>

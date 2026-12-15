@@ -4,6 +4,7 @@ import Photo from './Photo';
 import { blurIn, floatUp, withDelay } from '../../utils/motion';
 import { photo as getPhoto } from '../../content/photos';
 import useParallax from '../../hooks/useParallax';
+import { useIntro } from '../../context/IntroContext';
 
 // A photograph presented like a work on a gallery wall. As it scrolls into view the framed card floats up
 // into place and the photo blurs into focus (Easy Ease). Two layers of parallax: the photo drifts inside its
@@ -19,6 +20,7 @@ import useParallax from '../../hooks/useParallax';
 //   div      - blur into focus
 //   div      - photo drift inside the frame
 export default function Figure({ id, ratio, sizes, className = '', matClassName = '', imgClassName = '', label, caption, tone = 'light', parallax = true, drift: driftAmount = 'normal', speed = 0, priority, position, delay = 0 }) {
+  const { introDone } = useIntro(); // scroll reveals wait for the intro to hand over
   const ref = useRef(null);
   const cardRef = useRef(null);
   const cardY = useParallax(cardRef, speed);
@@ -31,9 +33,9 @@ export default function Figure({ id, ratio, sizes, className = '', matClassName 
   const oversize = gentle ? 1.06 : drift ? 1.2 : 1.08;
 
   return (
-    <motion.figure ref={cardRef} className={className} style={speed ? { y: cardY } : undefined} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }}>
+    <motion.figure ref={cardRef} className={className} style={speed ? { y: cardY } : undefined} initial="hidden" whileInView={introDone ? 'visible' : undefined} viewport={{ once: true, amount: 0.15 }}>
       <motion.div className={matClassName} variants={withDelay(floatUp, delay)}>
-        <div ref={ref} className="frame relative" style={{ aspectRatio: ratio || `${p.width}/${p.height}`, backgroundColor: p.tone }}>
+        <div ref={ref} className="frame relative" data-site-check-ignore="hover zoom (frame 1.2 s, photo 1.6 s, 2026-12-03 rule) started when the page scrolls under a parked cursor; not a scroll reveal" style={{ aspectRatio: ratio || `${p.width}/${p.height}`, backgroundColor: p.tone }}>
           <motion.div className="absolute inset-0" variants={withDelay(blurIn, delay)}>
             {/* Slightly oversized even without drift, so the blurred edges never show the frame behind. */}
             <motion.div className="absolute inset-0" style={drift ? { y, scale: oversize } : { scale: oversize }}>

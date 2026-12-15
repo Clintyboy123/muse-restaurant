@@ -32,10 +32,10 @@ export default function EventsTeaser() {
               <Reveal.Item as="li" key={o.title} className="border-b border-line-dark">
                 <Link
                   to="/events-and-catering"
-                  className="group flex items-baseline justify-center gap-5 py-4 transition-colors duration-300 md:justify-start"
+                  className="group flex flex-col items-center gap-1 py-4 transition-colors duration-700 md:flex-row md:items-baseline md:gap-5"
                 >
-                  <span className="label w-6 text-bronze-light">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="font-display text-h4 font-light text-ivory/85 transition-all duration-500 ease-site group-hover:translate-x-2 group-hover:text-ivory group-hover:italic">
+                  <span className="label text-bronze-light md:w-6">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-h4 font-light text-ivory/85 transition-all duration-700 ease-site group-hover:translate-x-2 group-hover:text-ivory group-hover:italic">
                     {o.title}
                   </span>
                 </Link>

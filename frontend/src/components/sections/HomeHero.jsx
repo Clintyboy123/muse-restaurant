@@ -18,8 +18,9 @@ export default function HomeHero() {
   const { introDone } = useIntro();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-25%']);
-  const fadeOut = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  // Function transforms keep these scroll-linked values on the main thread, in step with the parallax.
+  const textY = useTransform(scrollYProgress, (v) => `${v * -25}%`);
+  const fadeOut = useTransform(scrollYProgress, (v) => Math.max(0, 1 - v / 0.7));
   const play = introDone;
 
   const rise = (delay) => ({
@@ -46,14 +47,14 @@ export default function HomeHero() {
       {/* Phones: darken the lower half where the type sits */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/10 lg:hidden" />
 
-      <motion.div className="shell flex flex-1 flex-col justify-end pt-32 pb-28 lg:justify-center lg:pb-24" style={reduce ? undefined : { y: textY, opacity: fadeOut }}>
+      <motion.div className="shell flex flex-1 flex-col justify-end pt-32 pb-28 short-phone:pt-24 lg:justify-center lg:pb-24" style={reduce ? undefined : { y: textY, opacity: fadeOut }}>
         <div className="flex max-w-[42rem] flex-col items-center text-center md:items-start md:text-left">
           <motion.p className="label flex items-center gap-4 text-bronze-light" {...rise(0.1)}>
             <span className="hidden h-px w-10 bg-current opacity-60 md:block" aria-hidden="true" />
             Fine dining · Gqeberha
           </motion.p>
 
-          <h1 className="mt-8">
+          <h1 className="mt-8 short-phone:mt-6">
             <span className="sr-only">Muse Restaurant. An Artful Expression of Food.</span>
             <Wordmark animate play={play} delay={0.15} duration={duration.hero} title="Muse" className="w-[min(78vw,30rem)] text-ivory" />
           </h1>
@@ -64,14 +65,14 @@ export default function HomeHero() {
             play={play}
             delay={0.6}
             duration={duration.hero}
-            className="mt-10 text-h2 text-ivory lg:max-w-[24rem] xl:max-w-none"
+            className="mt-10 text-h2 text-ivory short-phone:mt-6 lg:max-w-[24rem] xl:max-w-none"
           />
 
-          <motion.p className="mt-8 max-w-[28rem] text-lead text-ivory/80" {...rise(0.9)}>
+          <motion.p className="mt-8 max-w-[28rem] text-lead text-ivory/80 short-phone:mt-6" {...rise(0.9)}>
             Where seasonal ingredients, creative expression and thoughtful craftsmanship come together.
           </motion.p>
 
-          <motion.div className="mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row md:items-start" {...rise(1.1)}>
+          <motion.div className="mt-10 flex w-full flex-col items-center gap-3 short-phone:mt-8 sm:w-auto sm:flex-row md:items-start" {...rise(1.1)}>
             <Button to="/the-restaurant" variant="ivory" className="w-full sm:w-auto">
               Explore our menu
             </Button>
@@ -95,7 +96,7 @@ export default function HomeHero() {
         >
           <span className="label">Scroll</span>
           <span className="relative block h-12 w-px overflow-hidden bg-ivory/20" aria-hidden="true">
-            <span className="absolute inset-0 animate-scroll-cue bg-ivory motion-reduce:animate-none" />
+            <span className={`absolute inset-0 bg-ivory motion-reduce:animate-none ${play ? 'animate-scroll-cue' : ''}`} />
           </span>
         </a>
         <span className="hidden md:block" aria-hidden="true" />

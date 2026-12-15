@@ -3,8 +3,9 @@ import { useEffect } from 'react';
 // No widows (Clint's rule, every screen size): text-wrap: pretty does most of the work in CSS; this is the fallback.
 // In every block of text (paragraphs, headings, list items, quotes, captions, spans styled as blocks) the last two
 // words are tied with a non-breaking space, so a line never ends with one word alone. It runs on each page and
-// again on just the parts React changes.
-const SKIP = '[aria-hidden="true"], .sr-only, svg, script, style, input, textarea, select, [contenteditable]';
+// again on just the parts React changes. Hyphenated compounds are kept whole too.
+// [data-wrap]: short labels that are meant to wrap on narrow screens (e.g. two-line tabs on a 320px phone).
+const SKIP = '[aria-hidden="true"], [data-wrap], .sr-only, svg, script, style, input, textarea, select, [contenteditable]';
 const TEXT_BLOCKS = 'p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, dd';
 const TIED = / \S+\s*$/;
 const MAX_TAIL = 18; // never tie a long last word (a URL or e-mail address would be pushed off small screens)
@@ -18,8 +19,15 @@ const visibleText = (el) => {
   return out;
 };
 
+// Hyphenated compounds (five-star, husband-and-wife) stay in one piece: a word joiner after the hyphen.
+const COMPOUND = /(\p{L})-(?!\u2060)(?=\p{L})/gu;
+
 function tieBlock(el) {
   const nodes = visibleText(el);
+  nodes.forEach((n) => {
+    if (COMPOUND.test(n.data)) n.data = n.data.replace(COMPOUND, '$1-\u2060');
+    COMPOUND.lastIndex = 0;
+  });
   const text = nodes.map((n) => n.data).join('');
   if (!text.trim() || TIED.test(text)) return;
   const m = text.match(/[ \t\n]+(?=\S+\s*$)/);

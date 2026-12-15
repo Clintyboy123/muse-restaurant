@@ -7,10 +7,12 @@ import Figure from '../media/Figure';
 import Reveal from '../Reveal';
 import Parallax from '../motion/Parallax';
 import { ease, inViewOnce } from '../../utils/motion';
+import { useIntro } from '../../context/IntroContext';
 
 // IV. The Chefs. The two names set large, the chefs' own emblem (crossed knives, from their menus) as the seal,
 // and the kitchen beside it. Both met their craft at the opening of the Boardwalk Hotel before opening Muse together.
 export default function ChefsTeaser() {
+  const { introDone } = useIntro(); // scroll reveals wait for the intro to hand over
   return (
     <section className="section relative overflow-hidden bg-ivory">
       <div className="shell grid grid-cols-1 items-center gap-y-16 lg:grid-cols-12 lg:gap-x-8">
@@ -20,7 +22,7 @@ export default function ChefsTeaser() {
           <motion.div
             className="flex size-28 items-center justify-center rounded-full bg-ivory text-charcoal md:size-36"
             initial={{ rotate: -30, opacity: 0 }}
-            whileInView={{ rotate: 0, opacity: 1, transition: { duration: 5, ease, delay: 0.5 } }}
+            whileInView={introDone ? { rotate: 0, opacity: 1, transition: { duration: 5, ease, delay: 0.5 } } : undefined}
             viewport={inViewOnce}
           >
             <Emblem className="size-20 md:size-28" />

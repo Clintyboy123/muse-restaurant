@@ -38,7 +38,7 @@ function NoteIcon({ playing }) {
   return (
     <span className="relative flex size-5 items-center justify-center" aria-hidden="true">
       <motion.span
-        className={`flex transition-colors duration-500 ${playing ? 'text-bronze-light' : 'text-ivory/80'}`}
+        className={`flex transition-colors duration-700 ${playing ? 'text-bronze-light' : 'text-ivory/80'}`}
         animate={playing ? { y: [0, -2.5, 0], rotate: [0, -6, 0] } : { y: 0, rotate: 0 }}
         transition={playing ? { duration: 2.4, repeat: Infinity, ease: easyEase } : { duration: 0.5, ease: easyEase }}
       >
@@ -70,7 +70,7 @@ function Bars({ playing }) {
   );
 }
 
-const iconButton = 'flex size-11 items-center justify-center text-ivory/75 transition-colors duration-300 hover:text-ivory';
+const iconButton = 'flex size-11 items-center justify-center text-ivory/75 transition-colors duration-700 hover:text-ivory';
 
 export default function MusicPlayer() {
   const audioRef = useRef(null);
@@ -234,7 +234,7 @@ export default function MusicPlayer() {
               <button
                 type="button"
                 onClick={toggle}
-                className="flex size-12 items-center justify-center rounded-full border border-ivory/40 text-ivory transition-colors duration-300 hover:border-bronze-light hover:bg-bronze-light hover:text-charcoal"
+                className="flex size-12 items-center justify-center rounded-full border border-ivory/40 text-ivory transition-colors duration-700 hover:border-bronze-light hover:bg-bronze-light hover:text-charcoal"
                 aria-label={playing ? 'Pause music' : 'Play music'}
               >
                 {playing ? <Pause className="size-4" strokeWidth={1.5} aria-hidden="true" /> : <Play className="ml-0.5 size-4" strokeWidth={1.5} aria-hidden="true" />}
@@ -280,7 +280,7 @@ export default function MusicPlayer() {
                         if (!playing) setTimeout(play, 0);
                         return undefined;
                       }}
-                      className={`flex min-h-11 w-full items-center justify-between gap-3 text-left text-small transition-colors duration-300 ${i === index ? 'text-ivory' : 'text-mist hover:text-ivory'}`}
+                      className={`flex min-h-11 w-full items-center justify-between gap-3 text-left text-small transition-colors duration-700 ${i === index ? 'text-ivory' : 'text-mist hover:text-ivory'}`}
                       aria-current={i === index ? 'true' : undefined}
                     >
                       <span className="flex items-center gap-3">
@@ -301,7 +301,7 @@ export default function MusicPlayer() {
           player toggle; it stays expanded while the player panel is open. Widths ease open with Easy Ease. */}
       <div
         data-open={open || undefined}
-        className="group flex h-12 items-stretch overflow-hidden rounded-full border border-ivory/20 bg-charcoal/80 text-ivory shadow-lg shadow-black/20 backdrop-blur-md transition-[border-color] duration-500 hover:border-ivory/40 data-[open]:border-ivory/40"
+        className="group flex h-12 items-stretch overflow-hidden rounded-full border border-ivory/20 bg-charcoal/80 text-ivory shadow-lg shadow-black/20 backdrop-blur-md transition-[border-color] duration-700 hover:border-ivory/40 data-[open]:border-ivory/40"
       >
         <button
           type="button"
@@ -309,11 +309,11 @@ export default function MusicPlayer() {
           aria-pressed={playing}
           aria-label={playing ? 'Turn music off' : 'Turn music on'}
           title={playing ? 'Sound on' : 'Sound off'}
-          className="flex min-w-[2.875rem] items-center justify-center px-[0.8125rem] transition-colors duration-300 hover:text-bronze-light"
+          className="flex min-w-[2.875rem] items-center justify-center px-[0.8125rem] transition-colors duration-700 hover:text-bronze-light"
         >
           <NoteIcon playing={playing} />
           <span
-            className="label hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity,margin] duration-500 sm:inline-block sm:group-hover:ml-3 sm:group-hover:max-w-[7rem] sm:group-hover:opacity-100 sm:group-has-[:focus-visible]:ml-3 sm:[@media(hover:none)]:group-focus-within:ml-3 sm:group-has-[:focus-visible]:max-w-[7rem] sm:[@media(hover:none)]:group-focus-within:max-w-[7rem] sm:group-has-[:focus-visible]:opacity-100 sm:[@media(hover:none)]:group-focus-within:opacity-100 sm:group-data-[open]:ml-3 sm:group-data-[open]:max-w-[7rem] sm:group-data-[open]:opacity-100"
+            className="label hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity,margin] duration-700 sm:inline-block sm:group-hover:ml-3 sm:group-hover:max-w-[7rem] sm:group-hover:opacity-100 sm:group-has-[:focus-visible]:ml-3 sm:[@media(hover:none)]:group-focus-within:ml-3 sm:group-has-[:focus-visible]:max-w-[7rem] sm:[@media(hover:none)]:group-focus-within:max-w-[7rem] sm:group-has-[:focus-visible]:opacity-100 sm:[@media(hover:none)]:group-focus-within:opacity-100 sm:group-data-[open]:ml-3 sm:group-data-[open]:max-w-[7rem] sm:group-data-[open]:opacity-100"
             aria-hidden="true"
           >
             {playing ? 'Sound on' : 'Sound off'}
@@ -325,9 +325,9 @@ export default function MusicPlayer() {
           aria-expanded={open}
           aria-controls="music-panel"
           aria-label={open ? 'Close music player' : 'Open music player'}
-          className="flex w-0 items-center justify-center overflow-hidden border-ivory/15 text-ivory/70 opacity-0 transition-[width,opacity] duration-500 group-hover:w-10 group-hover:border-l group-hover:opacity-100 group-has-[:focus-visible]:w-10 [@media(hover:none)]:group-focus-within:w-10 group-has-[:focus-visible]:border-l [@media(hover:none)]:group-focus-within:border-l group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:group-focus-within:opacity-100 group-data-[open]:w-10 group-data-[open]:border-l group-data-[open]:opacity-100 hover:text-ivory"
+          className="flex w-0 items-center justify-center overflow-hidden border-ivory/15 text-ivory/70 opacity-0 transition-[width,opacity] duration-700 group-hover:w-10 group-hover:border-l group-hover:opacity-100 group-has-[:focus-visible]:w-10 [@media(hover:none)]:group-focus-within:w-10 group-has-[:focus-visible]:border-l [@media(hover:none)]:group-focus-within:border-l group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:group-focus-within:opacity-100 group-data-[open]:w-10 group-data-[open]:border-l group-data-[open]:opacity-100 hover:text-ivory"
         >
-          <ChevronUp className={`size-4 shrink-0 transition-transform duration-500 ease-site ${open ? 'rotate-180' : ''}`} strokeWidth={1.5} aria-hidden="true" />
+          <ChevronUp className={`size-4 shrink-0 transition-transform duration-700 ease-site ${open ? 'rotate-180' : ''}`} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
     </div>

@@ -13,7 +13,7 @@ export default function SocialLinks({ className = '', itemClassName = 'text-ivor
             rel="noopener noreferrer"
             aria-label={`${s.label} (opens in a new tab)`}
             title={s.label}
-            className={`flex size-11 items-center justify-center transition-colors duration-300 ${itemClassName}`}
+            className={`flex size-11 items-center justify-center transition-colors duration-700 ${itemClassName}`}
           >
             <SocialIcon id={s.id} />
           </a>

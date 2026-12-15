@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Eyebrow from '../ui/Eyebrow';
 import Stars from '../ui/Stars';
@@ -19,17 +19,25 @@ export default function Reviews() {
   const { summary } = useReviewSummary();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Runs only while on screen: the first quote rises in as it arrives, and it never advances unseen.
+  const sliderRef = useRef(null);
+  const inView = useInView(sliderRef, { amount: 0.3 });
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (inView) setSeen(true);
+  }, [inView]);
+  const halted = paused || !inView;
   const count = testimonials.length;
   const go = useCallback((step) => setIndex((i) => (i + step + count) % count), [count]);
 
   useEffect(() => {
-    if (paused || reduce) return undefined;
+    if (halted || reduce) return undefined;
     const t = setTimeout(() => go(1), INTERVAL);
     return () => clearTimeout(t);
-  }, [index, paused, reduce, go]);
+  }, [index, halted, reduce, go]);
 
   const t = testimonials[index];
-  const control = 'flex size-12 items-center justify-center rounded-full border border-charcoal/25 text-charcoal transition-colors duration-300 hover:border-charcoal hover:bg-charcoal hover:text-ivory';
+  const control = 'flex size-12 items-center justify-center rounded-full border border-charcoal/25 text-charcoal transition-colors duration-700 hover:border-charcoal hover:bg-charcoal hover:text-ivory';
 
   return (
     <section className="section bg-ivory" aria-labelledby="reviews-title">
@@ -78,12 +86,12 @@ export default function Reviews() {
             <span className="statement -mb-8 block text-[8rem] leading-none text-bronze/40 select-none" aria-hidden="true">
               “
             </span>
-            <div className="relative min-h-[17rem] w-full sm:min-h-[14rem] md:min-h-[15rem]" aria-live={paused ? 'polite' : 'off'}>
+            <div ref={sliderRef} className="relative min-h-[17rem] w-full sm:min-h-[14rem] md:min-h-[15rem]" aria-live={paused ? 'polite' : 'off'}>
               <AnimatePresence mode="wait">
                 <motion.figure
                   key={index}
                   initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0, transition: { duration: 4, ease } }}
+                  animate={seen ? { opacity: 1, y: 0, transition: { duration: 4, ease } } : undefined}
                   exit={{ opacity: 0, y: -12, transition: { duration: 0.8, ease } }}
                   aria-roledescription="slide"
                   aria-label={`${index + 1} of ${count}`}
@@ -107,8 +115,8 @@ export default function Reviews() {
                       <motion.span
                         className="absolute inset-0 origin-left bg-charcoal"
                         initial={{ scaleX: paused || reduce ? 1 : 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: paused || reduce ? 0 : INTERVAL / 1000, ease }}
+                        animate={{ scaleX: halted && !paused ? 0 : 1 }}
+                        transition={{ duration: halted || reduce ? 0 : INTERVAL / 1000, ease }}
                       />
                     )}
                   </span>

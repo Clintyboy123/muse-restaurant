@@ -69,7 +69,7 @@ export default function Header() {
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
-                    className={({ isActive }) => `label link-line py-2 text-ivory transition-opacity duration-300 ${isActive ? '' : 'opacity-75 hover:opacity-100'}`}
+                    className={({ isActive }) => `label link-line py-2 text-ivory transition-opacity duration-700 ${isActive ? '' : 'opacity-75 hover:opacity-100'}`}
                   >
                     {item.label}
                   </NavLink>
@@ -91,8 +91,8 @@ export default function Header() {
               className="group -mr-3 flex size-12 items-center justify-center text-ivory xl:hidden"
             >
               <span className="relative block h-3 w-7" aria-hidden="true">
-                <span className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-site ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-                <span className={`absolute left-0 h-px bg-current transition-all duration-500 ease-site ${open ? 'top-1.5 w-full -rotate-45' : 'top-3 w-4 group-hover:w-full'}`} />
+                <span className={`absolute left-0 h-px w-full bg-current transition-transform duration-700 ease-site ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+                <span className={`absolute left-0 h-px bg-current transition-all duration-700 ease-site ${open ? 'top-1.5 w-full -rotate-45' : 'top-3 w-4 group-hover:w-full'}`} />
               </span>
             </button>
           </div>

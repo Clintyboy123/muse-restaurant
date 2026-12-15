@@ -12,6 +12,7 @@ import Parallax from '../components/motion/Parallax';
 import { chefs, milestones } from '../content/story';
 import { press } from '../content/reviews';
 import { drawLine, ease, inViewOnce } from '../utils/motion';
+import { useIntro } from '../context/IntroContext';
 
 // One chef's chapter. Alternates sides on desktop; on phones, image first, then the story, all centred.
 function ChefChapter({ chef, index }) {
@@ -32,7 +33,7 @@ function ChefChapter({ chef, index }) {
             {chef.name}
           </span>
 
-          <Reveal as="blockquote" className="mt-10 max-w-[30ch] border-l border-bronze pl-6 text-left">
+          <Reveal as="blockquote" className="mt-10 flex max-w-[30ch] flex-col items-center gap-6 text-center before:block before:h-px before:w-10 before:bg-bronze md:block md:border-l md:border-bronze md:pl-6 md:text-left md:before:hidden">
             <p className="statement text-h4 text-charcoal">“{chef.pull}”</p>
           </Reveal>
 
@@ -47,11 +48,11 @@ function ChefChapter({ chef, index }) {
           {/* Path: a quiet line of stations */}
           <Reveal className="mt-band w-full max-w-[34rem]">
             <p className="label text-bronze-ink">The path to Muse</p>
-            <ol className="mt-6 flex flex-col gap-0 text-left">
+            <ol className="mt-6 flex flex-col items-center gap-3 text-center md:items-stretch md:gap-0 md:text-left">
               {chef.path.map((step, i) => (
-                <li key={step} className="relative flex items-center gap-5 py-2.5 pl-1">
+                <li key={step} className="relative flex flex-col items-center gap-3 md:flex-row md:gap-5 md:py-2.5 md:pl-1">
                   <span className={`relative z-10 block size-2 shrink-0 rounded-full ${i === chef.path.length - 1 ? 'bg-bronze' : 'border border-bronze bg-transparent'}`} aria-hidden="true" />
-                  {i < chef.path.length - 1 && <span className="absolute top-1/2 left-[0.5625rem] h-full w-px bg-bronze/40" aria-hidden="true" />}
+                  {i < chef.path.length - 1 && <span className="absolute top-1/2 left-[0.5625rem] hidden h-full w-px bg-bronze/40 md:block" aria-hidden="true" />}
                   <span className={i === chef.path.length - 1 ? 'statement text-h4 text-charcoal' : 'text-small text-charcoal'}>{step}</span>
                 </li>
               ))}
@@ -64,6 +65,7 @@ function ChefChapter({ chef, index }) {
 }
 
 export default function OurStory() {
+  const { introDone } = useIntro(); // scroll reveals wait for the intro to hand over
   useSeo({
     title: 'Our Story',
     description:
@@ -94,7 +96,7 @@ export default function OurStory() {
                 /mjuːz/ <span className="statement">noun</span>
               </p>
             </Reveal>
-            <motion.span className="mt-8 block h-px w-24 origin-left bg-bronze" variants={drawLine} initial="hidden" whileInView="visible" viewport={inViewOnce} aria-hidden="true" />
+            <motion.span className="mt-8 block h-px w-24 origin-left bg-bronze" variants={drawLine} initial="hidden" whileInView={introDone ? 'visible' : undefined} viewport={inViewOnce} aria-hidden="true" />
             <SplitHeading as="p" className="mt-8 max-w-[22ch] text-h2 text-charcoal" parts={[{ text: 'the source of inspiration for an artist.', em: true }]} />
           </div>
           <Reveal group className="prose-measure flex flex-col items-center gap-6 text-center text-stone lg:col-span-4 lg:col-start-9 md:items-start md:text-left">
@@ -138,7 +140,7 @@ export default function OurStory() {
                 key={m.year}
                 className="flex flex-col items-center gap-4 bg-charcoal p-8 text-center md:items-start md:p-10 md:text-left"
                 initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0, transition: { duration: 4, ease, delay: (i % 3) * 0.1 } }}
+                whileInView={introDone ? { opacity: 1, y: 0, transition: { duration: 4, ease, delay: (i % 3) * 0.1 } } : undefined}
                 viewport={inViewOnce}
               >
                 <span className="display text-h1 text-bronze-light">{m.year}</span>

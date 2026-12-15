@@ -93,7 +93,7 @@ export default function Intro({ onReveal }) {
           <button
             type="button"
             onClick={finish}
-            className="label absolute right-6 bottom-6 flex min-h-11 items-center gap-3 rounded-full border border-ivory/25 px-5 text-ivory/70 transition-colors duration-300 hover:border-ivory hover:text-ivory md:right-10 md:bottom-10"
+            className="label absolute right-6 bottom-6 flex min-h-11 items-center gap-3 rounded-full border border-ivory/25 px-5 text-ivory/70 transition-colors duration-700 hover:border-ivory hover:text-ivory md:right-10 md:bottom-10"
           >
             Skip intro
           </button>

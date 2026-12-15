@@ -13,11 +13,13 @@ import Reveal from '../components/Reveal';
 import { galleryCategories, galleryPhotos, photo } from '../content/photos';
 import { site } from '../content/site';
 import { ease, blurPx } from '../utils/motion';
+import { useIntro } from '../context/IntroContext';
 
 const instagram = site.social.find((s) => s.id === 'instagram');
 const instagramPicks = ['plate-colour', 'bread-stones', 'smoke', 'wine-table', 'plate-moon', 'exterior'];
 
 export default function Gallery() {
+  const { introDone } = useIntro(); // scroll reveals wait for the intro to hand over
   useSeo({
     title: 'Gallery',
     description: 'Photographs of Muse Restaurant in Walmer, Gqeberha: plated food, the dining room, the chefs, events and life behind the scenes in the kitchen.',
@@ -33,13 +35,14 @@ export default function Gallery() {
   return (
     <>
       <PageHero
+        full
         eyebrow="Gallery"
-        title={[{ text: 'The Muse' }, { text: 'collection.', em: true }]}
+        title={[{ text: 'The\u00a0Muse' }, /* no-break space: "The" never sits alone on a line */ { text: 'collection.', em: true }]}
         photo="palette-wide"
         intro="Plates, the dining room, the people in the kitchen and the occasions we have hosted. Select any photograph to see it full screen."
       />
 
-      {/* Phones: the filter bar sits straight under the hero, so on the first screen it clears the sound button. */}
+      {/* Phones: the filter bar sits straight under the (full-screen) hero. */}
       <section className="bg-ivory pb-section md:pt-section" aria-label="Photographs">
         <div className="shell">
           {/* Filters */}
@@ -51,7 +54,7 @@ export default function Gallery() {
                   type="button"
                   onClick={() => setFilter(f.id)}
                   aria-pressed={filter === f.id}
-                  className={`label relative flex min-h-11 shrink-0 items-center gap-2 px-3 transition-colors duration-300 md:px-0 ${filter === f.id ? 'text-charcoal' : 'text-stone hover:text-charcoal'}`}
+                  className={`label relative flex min-h-11 shrink-0 items-center gap-2 px-3 transition-colors duration-700 md:px-0 ${filter === f.id ? 'text-charcoal' : 'text-stone hover:text-charcoal'}`}
                 >
                   {f.label}
                   <span className="font-display text-[0.875rem] font-normal tracking-normal text-bronze-ink">{count(f.id)}<span className="sr-only"> photographs</span></span>
@@ -70,13 +73,13 @@ export default function Gallery() {
                   layout
                   className="mb-3 break-inside-avoid md:mb-6"
                   initial={{ opacity: 0, y: 60, filter: blurPx(20) }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 4, ease, delay: (i % 4) * 0.08 } }}
+                  whileInView={introDone ? { opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 4, ease } } : undefined}
                   viewport={{ once: true, amount: 0.15 }}
-                  exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.25, ease } }}
+                  exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.6, ease } }}
                 >
                   <button type="button" onClick={() => setOpen(i)} className="frame group relative block w-full cursor-zoom-in" aria-label={`View full screen: ${p.alt}`}>
                     <Photo image={p} sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw" className="block h-auto w-full" />
-                    <span className="absolute inset-0 flex items-end bg-gradient-to-t from-charcoal/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="absolute inset-0 flex items-end bg-gradient-to-t from-charcoal/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100">
                       <span className="text-left text-[0.8125rem] leading-snug text-ivory">{p.alt}</span>
                     </span>
                   </button>
@@ -113,7 +116,7 @@ export default function Gallery() {
                 <Reveal.Item as="li" key={id}>
                   <a href={instagram.href} target="_blank" rel="noopener noreferrer" className="frame group relative block aspect-square" aria-label={`${p.alt}. Opens Muse on Instagram`}>
                     <Photo image={p} sizes="(min-width: 768px) 16vw, 33vw" className="h-full w-full object-cover" />
-                    <span className="absolute inset-0 flex items-center justify-center bg-charcoal/0 text-ivory opacity-0 transition-all duration-500 group-hover:bg-charcoal/40 group-hover:opacity-100">
+                    <span className="absolute inset-0 flex items-center justify-center bg-charcoal/0 text-ivory opacity-0 transition-all duration-700 group-hover:bg-charcoal/40 group-hover:opacity-100">
                       <ArrowUpRight className="size-5" strokeWidth={1.25} aria-hidden="true" />
                     </span>
                   </a>

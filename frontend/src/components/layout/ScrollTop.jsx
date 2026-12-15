@@ -32,7 +32,7 @@ export default function ScrollTop() {
             <circle cx="24" cy="24" r="23" fill="none" stroke="rgb(242 238 230 / 0.18)" strokeWidth="1" />
             <motion.circle cx="24" cy="24" r="23" fill="none" stroke="var(--color-bronze-light)" strokeWidth="1" style={{ pathLength: ring }} />
           </svg>
-          <ArrowUp className="size-4 transition-transform duration-500 ease-site group-hover:-translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
+          <ArrowUp className="size-4 transition-transform duration-700 ease-site group-hover:-translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

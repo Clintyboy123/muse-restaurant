@@ -10,10 +10,12 @@ export default function MobileReserve() {
   const { pathname } = useLocation();
   const { scrollY } = useScroll();
   const [show, setShow] = useState(false);
-  // Shown after the first screen; stepped aside at the very bottom so it never covers the footer's links.
-  useMotionValueEvent(scrollY, 'change', (y) =>
-    setShow(y > window.innerHeight * 0.8 && y + window.innerHeight < document.documentElement.scrollHeight - 220),
-  );
+  // Shown after the first screen; steps aside as soon as the footer comes into view so it never covers its links.
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const footer = document.querySelector('footer');
+    const footerInView = footer && footer.getBoundingClientRect().top < window.innerHeight - 24;
+    setShow(y > window.innerHeight * 0.8 && !footerInView);
+  });
 
   return (
     <AnimatePresence>
