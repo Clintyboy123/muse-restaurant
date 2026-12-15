@@ -75,8 +75,10 @@ export default function Intro({ onReveal }) {
         >
           <video
             ref={videoRef}
-            // Landscape: the whole frame. Portrait: enlarged so the wordmark spans about 70% of the screen width.
-            className="absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 object-contain portrait:h-auto portrait:w-[240vw] portrait:max-w-none"
+            // Landscape: the whole frame. Portrait: enlarged so the wordmark spans about 70% of the screen width, and
+            // lifted so the wordmark sits at the optical middle (43% of the visible screen, svh = with browser bars showing).
+            // The lockup sits ~4.6vw below the film's own centre at this size, hence the offset.
+            className="absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 object-contain portrait:top-[calc(43svh-4.6vw)] portrait:h-auto portrait:w-[240vw] portrait:max-w-none"
             muted
             playsInline
             autoPlay

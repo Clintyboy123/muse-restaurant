@@ -46,7 +46,7 @@ export default function Loader({ onDone }) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-charcoal text-ivory"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-charcoal text-ivory portrait:pb-[14svh]"
           initial={{ y: '0%' }}
           exit={reduce ? { opacity: 0, pointerEvents: 'none', transition: { duration: 0.4, ease } } : { y: '-100%', pointerEvents: 'none', transition: { duration: 4, ease: curtain } }}
           aria-hidden="true"
